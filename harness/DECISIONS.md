@@ -21,3 +21,14 @@
 - **Deploy schema separately and explicitly.** The checked-in additive migration is validated locally; production migration/deployment is not executed implicitly during editing.
 
 - **Preferred production origin is https://www.vedantb.app.** Use it for Auth.js and generated site links; Supabase remains the same database backend. External Vercel/Google settings must be configured separately and have not been verified.
+
+## Agent skills configuration
+
+- Use GitHub Issues for actionable issues and specs, while preserving the harness for website goals, progress, bugs, verification, and architectural decisions. Skills configuration lives in `docs/agents/`.
+- Use root `GLOSSARY.md` and `docs/adr/` for domain documentation created when needed. Existing harness decisions remain authoritative and may link to detailed ADRs.
+
+## Local development bundler
+
+- `npm run dev` uses webpack (`next dev --webpack`) because Turbopack's dev server in Next 16.2.2 stops applying edits after the first one while a browser is connected (DEV-001). Revisit after upgrading Next; production builds keep the default bundler.
+
+- Home, Projects and Blog replace the four-link navigation. HOME_YOUTUBE_URL controls the optional homepage player through the shared YouTube parser.

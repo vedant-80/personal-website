@@ -5,7 +5,7 @@ export type SiteMetrics = { visits: number; contentId: string | null; views: num
 
 export function publicTrackingTarget(pathname: unknown) {
   if (typeof pathname !== "string" || pathname.length > 200) return null;
-  if (["/", "/about", "/blog", "/projects", "/subscribe"].includes(pathname)) return { kind: null, slug: null };
+  if (["/", "/blog", "/projects", "/subscribe"].includes(pathname)) return { kind: null, slug: null };
   const match = /^\/(blog|projects)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
   return match ? { kind: match[1] === "blog" ? "blog" as const : "project" as const, slug: match[2] } : null;
 }

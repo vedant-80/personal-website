@@ -39,7 +39,8 @@ export function SiteStats({ isAdmin = false }: { isAdmin?: boolean }) {
     }).catch(() => { if (active) setUnavailable(true); });
     return () => { active = false; };
   }, [pathname, isAdmin]);
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/api")) return null;
+  // Visitors are still counted above; only the admin sees the total.
+  if (!isAdmin || pathname?.startsWith("/admin") || pathname?.startsWith("/api")) return null;
   return (
     <section aria-label="Website statistics" className="relative z-10 mx-auto mt-16 max-w-5xl border-t border-[hsl(var(--color-border))] px-6 py-8 text-center">
       <p className="text-sm text-[hsl(var(--color-muted))]">Site visits</p>

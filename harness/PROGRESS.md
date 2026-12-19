@@ -25,3 +25,25 @@ Progress: `[##########] 7/7 implementation tasks complete — 100%`
 - Review found no material new authorization, draft-leak or counter-durability issues.
 
 No commit or production deployment was performed. The validation database was temporary. Production migration and OAuth configuration remain separate external steps; see DEPLOYMENT.md and BUGS.md.
+
+## Matt Pocock skills configuration
+
+- Configured GitHub Issues for `vedant-80/personal-website`, the five default triage labels, and a single-context domain documentation layout.
+- Preserved the existing harness and linked skills configuration from `AGENTS.md`.
+- External verification complete: GitHub CLI 2.102.0 accessed the repository; created `needs-triage`, `needs-info`, `ready-for-agent`, and `ready-for-human`, preserved existing `wontfix`, and verified all five with `gh label list`.
+- Verification: production build passed; all 12 test suites / 78 tests passed; skills configuration files and relative links checked; `git diff --check` passed.
+
+## Homepage cleanup and admin-only site visits (2026-12-17)
+
+- Added an "Interests" / "Looking for" section under the homepage intro with draft copy for the owner to replace (`app/page.tsx`, `.hero-focus` in `app/globals.css`).
+- Removed the "Always curious. Always moving." tagline, the footer "Projects. Miles. Stories." tagline, and the "Website owner" label beside "Admin sign in".
+- Site visit total is now admin-only: visitors are still counted, but the stats panel renders only for the admin, `GET /api/stats` returns 401 without an admin session, and public `POST /api/stats` responses omit the site total. Per-post view counts remain public.
+- Disabled Turbopack's on-disk dev cache (DEV-001). Later found ineffective and reverted; local dev now uses webpack.
+
+- Removed the legacy static site, obsolete package entry and unused hero-focus styles. Moved the professional redirect into Next.js configuration.
+
+- Retired About, redirected /about home and added interests, availability and optional homepage video.
+
+- Centered the intro player, removed photo captions, added hover enlargement and brightened homepage paragraphs.
+
+- Aligned homepage bio with video and separated job locations and dates into responsive columns.

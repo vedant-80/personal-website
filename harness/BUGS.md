@@ -2,6 +2,8 @@
 
 ## Open
 
+- **DEV-001 — Turbopack dev server stops applying edits while a browser is open.** Next 16.2.2 `next dev` (Turbopack) applies the first edit to `app/page.tsx`, then keeps serving that version for later edits, even though it logs "Compiled". Reproduced on a fresh scratch copy with headless Chrome connected: edit 1 appeared, edits 2–3 did not. Without a browser, all edits appeared. Disabling `turbopackFileSystemCacheForDev` did not help and was reverted. Mitigation: `npm run dev` now runs `next dev --webpack`; the same browser-connected test showed all four edits. Awaiting the user's confirmation during normal editing. Production builds still use Turbopack and are unaffected.
+
 - **ENV-001 — Prisma migrate deploy has no datasource URL.** User reported the error; only `.env.example` exists in the inspected checkout. Set DATABASE_URL via root `.env` or exported shell environment to the intended Supabase connection. Resolution awaits a successful migration run; do not treat local guidance as production verification.
 
 - **AUTH-001 — Google OAuth redirect mismatch.** Preferred production callback: `https://www.vedantb.app/api/auth/callback/google`. Register that exact authorized redirect URI on the Google OAuth client matching Vercel's `AUTH_GOOGLE_ID`. External configuration; resolution has not been verified. Authentication is still restricted to `ADMIN_EMAIL`.
@@ -9,6 +11,8 @@
 - **DEPLOY-001 — New shared content/metrics schema is not yet applied to production.** Local migration and upgrade checks pass; production configuration was not accessed. Run `npm run prisma:migrate:deploy` against the deployment database before deploying the new application. See DEPLOYMENT.md.
 
 ## Resolved
+
+- **TOOLS-001 — GitHub triage labels could not be provisioned.** Resolved after GitHub CLI installation/authentication. CLI 2.102.0 successfully listed repository labels, created the four missing defaults, and verified all five configured labels on GitHub. Existing `wontfix` was preserved.
 
 - **CONTENT-002 — Projects were hardcoded and not editable.** Shared database-backed blog/project model, listings/details, and CRUD editor now support both kinds, including YouTube blocks.
 - **AUTH-002 — No discoverable owner access across public routes.** Added visible sign-in, persistent owner session, global toolbar, collection/detail controls, and shared server authorization. One real signed test session works across all website sections; non-owners are denied.

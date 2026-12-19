@@ -20,8 +20,9 @@ test("StrictMode shares its pending initial request and updates matching content
   render(<StrictMode><SiteStats /><ViewCount contentId="post1" initialCount={5} /><ViewCount contentId="other" initialCount={10} /></StrictMode>);
   await waitFor(() => expect(mockFetch).toHaveBeenCalledTimes(1));
   await act(async () => resolve({ ok: true, json: async () => ({ visits: 42, contentId: "post1", views: 6 }) }));
-  expect(await screen.findByText("42")).toBeInTheDocument();
-  expect(screen.getByText("6 views")).toBeInTheDocument();
+  expect(await screen.findByText("6 views")).toBeInTheDocument();
+  expect(screen.queryByText("42")).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Website statistics")).not.toBeInTheDocument();
   expect(screen.getByText("10 views")).toBeInTheDocument();
 });
 
@@ -51,8 +52,8 @@ test("admin pages never record visits and authenticated owners only read statist
   expect(mockFetch).toHaveBeenCalledWith("/api/stats", { cache: "no-store" });
 });
 
-test("failed persistence shows unavailable without inventing totals", async () => {
+test("failed persistence shows the admin unavailable without inventing totals", async () => {
   mockFetch.mockResolvedValue({ ok: false });
-  render(<SiteStats />);
+  render(<SiteStats isAdmin />);
   expect(await screen.findByText("Unavailable")).toBeInTheDocument();
 });

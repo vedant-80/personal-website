@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { publicTrackingTarget, readMetrics, recordVisit } from "@/lib/analytics";
+import { getAdminSession } from "@/lib/admin-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,9 @@ function isSameOrigin(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  if (!(await getAdminSession())) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: noCache });
+  }
   const contentId = req.nextUrl.searchParams.get("contentId") || undefined;
   if (contentId && (contentId.length > 100 || !/^[a-zA-Z0-9_-]+$/.test(contentId))) {
     return NextResponse.json({ error: "invalid_content" }, { status: 400, headers: noCache });
@@ -59,7 +63,8 @@ export async function POST(req: NextRequest) {
   try {
     const metrics = await recordVisit(pathname, visitor);
     if (!metrics) return NextResponse.json({ error: "content_not_found" }, { status: 404, headers: noCache });
-    const response = NextResponse.json(metrics, { headers: noCache });
+    // Public responses carry only the page's view count; the site visit total is admin-only.
+    const response = NextResponse.json({ contentId: metrics.contentId, views: metrics.views }, { headers: noCache });
     response.cookies.set(cookieName, visitor, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 30 * 60 });
     return response;
   } catch {
