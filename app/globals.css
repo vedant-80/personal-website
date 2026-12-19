@@ -41,13 +41,29 @@ button { cursor: pointer; }
 .hero h1 { margin: 22px 0 0; font-size: clamp(2.2rem, 8vw, 5.6rem); font-weight: 900; line-height: 0.97; letter-spacing: -0.065em; overflow-wrap: anywhere; }
 .hero h1 > span:not(.hero-period) { color: #cecbcd; }
 .hero-period { color: hsl(var(--color-accent)); }
-.hero-intro { max-width: 490px; margin-top: 24px; color: hsl(var(--color-muted)); font-size: clamp(0.9rem, 1.5vw, 1rem); line-height: 1.8; }
+.hero-copy { max-width: 42rem; margin-inline: auto; }
+.hero-intro { margin-top: 28px; color: #d2cfd0; line-height: 1.65; text-wrap: pretty; }
+.hero-intro p + p { margin-top: 12px; }
+.hero-lead { color: hsl(var(--color-fg)); font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.4; letter-spacing: -0.02em; }
+.hero-availability { margin-top: 24px; padding-left: 18px; border-left: 2px solid hsl(var(--color-primary)); }
+.hero-availability h2 { color: hsl(var(--color-fg)); font-weight: 600; }
+.hero-availability dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.hero-availability dd { font-size: 0.9rem; color: hsl(var(--color-link)); }
+@media (max-width: 560px) {
+  .hero-availability dl { grid-template-columns: 1fr; }
+}
 .hero-links { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 22px; font-size: 0.8rem; }
-.hero-links a, .home-bottom a { display: inline-flex; align-items: center; gap: 18px; padding-bottom: 8px; border-bottom: 1px solid hsl(var(--color-border)); transition: color 180ms; }
-.hero-links a span, .home-bottom a span { color: hsl(var(--color-link)); }
-.hero-links a:hover, .home-bottom a:hover { color: hsl(var(--color-link)); }
+.hero-links a { display: inline-flex; align-items: center; gap: 18px; padding-bottom: 8px; border-bottom: 1px solid hsl(var(--color-border)); transition: color 180ms; }
+.hero-links a span { color: hsl(var(--color-link)); }
+.hero-links a:hover { color: hsl(var(--color-link)); }
 .hero-photos { display: grid; grid-template-columns: 0.85fr 1fr 0.85fr; gap: clamp(10px, 2vw, 24px); max-width: 870px; margin: 36px auto 0; align-items: center; }
 .hero-photo { min-width: 0; margin: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-photo { transition: transform 200ms ease-out; }
+  .hero-photo:hover { z-index: 1; transform: scale(1.15); }
+  .hero-photo:first-child { transform-origin: left center; }
+  .hero-photo:last-child { transform-origin: right center; }
+}
 .photo-treatment { position: relative; height: clamp(140px, 26vw, 255px); overflow: hidden; border: 1px solid hsl(var(--color-primary)); border-radius: 4px; background: radial-gradient(ellipse at center, #461623, #110a0d 85%); box-shadow: 0 18px 60px #0008; }
 .hero-photo-athlete .photo-treatment { height: clamp(175px, 31vw, 290px); }
 .photo-treatment img { object-fit: contain; filter: grayscale(1) contrast(1.08); opacity: 0.88; mix-blend-mode: luminosity; }
@@ -55,32 +71,23 @@ button { cursor: pointer; }
 .hero-photo-portrait img { object-position: 65% 45%; }
 .hero-photo-track img { object-position: 48% 45%; }
 .photo-treatment::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(145deg, #72243a66, transparent 55%, #21091277); mix-blend-mode: multiply; }
-.hero-photo figcaption { display: flex; gap: 9px; align-items: center; margin-top: 12px; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: #aaa4a7; }
-.photo-number { color: hsl(var(--color-link)); font-family: monospace; }
-.home-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 50px; padding: 24px 0 0; border-top: 1px solid hsl(var(--color-border) / 0.5); }
-.home-bottom p { font-size: 0.85rem; line-height: 1.6; }
-.home-bottom p span { color: hsl(var(--color-muted)); }
-.home-bottom a { font-size: 0.75rem; }
 .page-heading { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -0.055em; margin: 22px 0; }
 .page-copy { max-width: 620px; color: hsl(var(--color-muted)); line-height: 1.85; }
 .quiet-card { padding: 30px; border: 1px solid hsl(var(--color-border)); border-radius: 14px; background: hsl(var(--color-surface) / 0.85); }
 @media (min-width: 900px) and (max-height: 800px) {
   .hero { padding-top: 0; }
   .hero h1 { margin-top: 16px; font-size: 4.2rem; }
-  .hero-intro { margin-top: 16px; max-width: 660px; }
+  .hero-intro { margin-top: 16px; }
   .hero-links { margin-top: 14px; }
   .hero-photos { margin-top: 24px; max-width: 720px; }
   .photo-treatment { height: 185px; }
   .hero-photo-athlete .photo-treatment { height: 220px; }
-  .home-bottom { margin-top: 32px; }
 }
 @media (max-width: 640px) {
   .site-main { padding-top: 24px; }
   .hero-intro { margin-top: 20px; }
   .hero-photos { margin-top: 32px; gap: 9px; }
   .photo-treatment img { object-fit: cover; }
-  .hero-photo figcaption { font-size: 0.48rem; gap: 4px; letter-spacing: 0.04em; }
-  .home-bottom { margin-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

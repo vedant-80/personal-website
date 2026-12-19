@@ -28,7 +28,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <AdminAccess email={admin?.user?.email} />
         <footer className="site-footer mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
           <span>Vedant Bhattacharyya</span>
-          <span>Projects. Miles. Stories.</span>
         </footer>
       </body>
     </html>

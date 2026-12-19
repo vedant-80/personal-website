@@ -10,10 +10,10 @@ describe("Navbar", () => {
     jest.mocked(usePathname).mockReturnValue("/");
   });
 
-  test("renders exactly four accessible icon links with the correct routes", () => {
+  test("renders exactly three accessible icon links with the correct routes", () => {
     render(<Navbar />);
-    expect(screen.getAllByRole("link")).toHaveLength(4);
-    for (const [label, href] of [["Home", "/"], ["Projects", "/projects"], ["About", "/about"], ["Blog", "/blog"]]) {
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+    for (const [label, href] of [["Home", "/"], ["Projects", "/projects"], ["Blog", "/blog"]]) {
       const link = screen.getByRole("link", { name: label });
       expect(link).toHaveAttribute("href", href);
       expect(link.textContent).toBe("");

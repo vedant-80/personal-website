@@ -34,3 +34,39 @@ Final test totals are recorded in PROGRESS.md. `git diff --check` passes.
 Google itself was not contacted for OAuth in integration testing; signed test sessions exercised the actual application's session and authorization logic. The production Google callback registration and production database migration state remain unverified. No production database, commit, or deployment was changed. Apply the migration to the deployment's database before releasing this code; see DEPLOYMENT.md.
 
 Headless Chrome reports no fine pointer, so desktop wheel easing and cursor tracking are verified with controlled media/rAF component tests. Native touch, zoom, editable fields, nested scrollers, keyboard interruption, and reduced motion are covered there.
+
+## Matt Pocock skills setup verification
+
+- Applied the reviewed configuration: `AGENTS.md`, `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, and `docs/agents/domain.md`.
+- Updated harness progress, decisions, and the pending GitHub tooling issue (TOOLS-001).
+- `npm run build`: passed, including Prisma generation, compilation, TypeScript, and route generation.
+- `npm test -- --runInBand`: all 12 suites / 78 tests passed.
+- Configuration files exist; the three relative `AGENTS.md` pointers resolve; five default triage role mappings are present; `git diff --check` passed.
+- Initial GitHub verification was blocked by missing CLI/authentication. Follow-up verification succeeded after user setup: GitHub CLI 2.102.0 listed repository labels; four missing defaults were created; a fresh `gh label list --repo vedant-80/personal-website --limit 100 --json name,description,color` confirmed `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and existing `wontfix`. TOOLS-001 is resolved.
+- Follow-up changes only update setup documentation; the prior passing production build and 78-test result remain applicable. `git diff --check` passed after the documentation updates.
+
+## Homepage cleanup and admin-only site visits (2026-12-17)
+
+- `npm run build`: passed.
+- `npx jest`: all 12 suites / 79 tests passed (SiteStats and stats API tests updated; new test for admin-only GET).
+- Running dev server (signed out): homepage shows the new Interests/Looking for section; "Always curious", "Projects. Miles. Stories", "Website owner", and "Site visits" are absent; "Admin sign in" remains; `GET /api/stats` returns 401. The admin's signed-in view was not checked in a browser.
+- Correction: the earlier note that hot reload worked was wrong. That check ran on a freshly restarted server, which compiles the current files on first load, so it never tested repeated edits. See DEV-001 below.
+
+## DEV-001 hot reload reproduction (2026-12-17)
+
+- Scratch copy of the repo, headless Chrome connected, three or four in-place edits to `app/page.tsx`, each checked with curl. Turbopack: only the first edit appeared. Turbopack without a browser: all edits appeared. Webpack (`next dev --webpack`) with a browser: all four edits appeared.
+
+## Legacy cleanup
+
+Production build passed. All 79 tests across 12 suites passed in band with generated .next files excluded from discovery.
+
+- Homepage update passed production build and 79 tests with a 30s timeout after one editor test timed out at 5s. Isolated renders verified empty, invalid and valid share URLs.
+
+- Homepage styling passed production build, 79 tests and isolated render checks for three captionless figures and optional centered iframe classes. Checked compiled hover and margin rules.
+
+- Intro redesign passed production build and 79 tests. Inspected isolated intro in Chrome at 980px and opening text at 390px with compiled CSS and media omitted.
+
+## PR verification (2026-12-18)
+
+- Production build and TypeScript passed. The built routes manifest confirms 307 redirects from `/about` to `/` and `/professional` to `/projects`.
+- All 79 Jest tests in 12 suites passed in band with a 30-second timeout and generated Next.js files excluded.

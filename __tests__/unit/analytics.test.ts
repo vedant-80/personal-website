@@ -9,6 +9,8 @@ let published = true;
 const mockPostFind = jest.fn(async (args: { where: { status: string; kind?: string; slug?: string } }) =>
   published && args.where.status === "published" && args.where.kind !== "project" ? { id: "post1", viewCount: views } : null);
 const mockTransaction = jest.fn();
+let mockIsAdmin = true;
+jest.mock("@/lib/admin-guard", () => ({ getAdminSession: async () => (mockIsAdmin ? { user: { email: "owner@example.com" } } : null) }));
 jest.mock("@/lib/db", () => ({ prisma: {
   $transaction: (...args: unknown[]) => mockTransaction(...args),
   siteStats: { findUnique: async () => ({ visitCount: visits }) },
@@ -25,7 +27,7 @@ function request(pathname: string, options: { origin?: string; cookie?: string }
 }
 
 beforeEach(() => {
-  events.clear(); visits = 0; views = 0; published = true;
+  events.clear(); visits = 0; views = 0; published = true; mockIsAdmin = true;
   jest.clearAllMocks();
   mockTransaction.mockImplementation(async (run: (tx: unknown) => unknown) => run({
     post: {
@@ -54,9 +56,9 @@ test("same visitor counts once site-wide and once on each content page", async (
   const visitor = "a0c7505b-a422-4ca0-adc7-12637bb34358";
   const cookie = `site-visitor=${visitor}`;
   const first = await POST(request("/blog/example", { cookie }));
-  expect(await first.json()).toEqual({ visits: 1, contentId: "post1", views: 1 });
-  expect(await (await POST(request("/blog/example", { cookie }))).json()).toEqual({ visits: 1, contentId: "post1", views: 1 });
-  expect(await (await POST(request("/about", { cookie }))).json()).toEqual({ visits: 1, contentId: null, views: null });
+  expect(await first.json()).toEqual({ contentId: "post1", views: 1 });
+  expect(await (await POST(request("/blog/example", { cookie }))).json()).toEqual({ contentId: "post1", views: 1 });
+  expect(await (await POST(request("/blog", { cookie }))).json()).toEqual({ contentId: null, views: null });
   expect(events).toEqual(new Set([`${hashVisitor(visitor)}:site`, `${hashVisitor(visitor)}:post:post1`]));
   expect(first.headers.get("set-cookie")).toContain("HttpOnly");
   expect(first.headers.get("set-cookie")).toContain("Max-Age=1800");
@@ -115,4 +117,11 @@ test("GET excludes unpublished content and is never cached", async () => {
   const response = await GET(new NextRequest("https://example.com/api/stats?contentId=post1"));
   expect(await response.json()).toEqual({ visits: 0, contentId: null, views: null });
   expect(response.headers.get("cache-control")).toBe("no-store");
+});
+
+test("GET site totals are admin-only", async () => {
+  mockIsAdmin = false;
+  const response = await GET(new NextRequest("https://example.com/api/stats"));
+  expect(response.status).toBe(401);
+  expect(await response.json()).toEqual({ error: "unauthorized" });
 });
